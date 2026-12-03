@@ -11,6 +11,8 @@ in Natural Language* (ICPE 2027, Industry Track):
 
 **Data:** the traces and other large files are on Zenodo, DOI [10.5281/zenodo.24489091](https://doi.org/10.5281/zenodo.24489091).
 
+**Benchmark tool:** the symptom bench is also maintained as a standalone tool, TraceSymptoms. To use the benchmark on its own, go to [github.com/naser/tracesymptoms](https://github.com/naser/tracesymptoms).
+
 ## Layout
 
 | Path | What it is |
@@ -21,7 +23,7 @@ in Natural Language* (ICPE 2027, Industry Track):
 | `traceassist/tracecompass-patch/` | The only change to Trace Compass: `AbstractCriticalPathModule.java` from `analysis.graph.core`, which adds a time window to the critical path. |
 | `traceassist/dist/` | The frozen binaries. `org.eclipse.tracecompass.traceassist.server_0.1.0.jar` is the server bundle used for every reported answer. `traceassist-server.jar` is a launcher that installs that bundle and the critical-path patch into a Trace Server and starts it. |
 | `tmll/` | Our fork of [TMLL](https://github.com/eclipse-tmll/tmll): the TraceAssist service (`tmll_assistant_service_syscall_v1.py`, port 8000), our modules (system-call frequency, periodic jitter and late cycles, and others), and the RAG code with its 37-document knowledge base and index (`rag/`). |
-| `bench/` | The symptom bench: programs (`*.c`, `bench.h`, `Makefile`), recording scripts, the symptom catalog, the questions, the question–trace pairs and the answer key. See [bench/README.md](bench/README.md). |
+| `bench/` | The symptom bench: programs (`*.c`, `bench.h`, `Makefile`), recording scripts, the symptom catalog, the questions, the question–trace pairs and the answer key. See [bench/README.md](bench/README.md). For the standalone benchmark tool, see [TraceSymptoms](https://github.com/naser/tracesymptoms). |
 | `bench/runs/<run>/` | One folder per recorded trace: `ground_truth/`, `capture.json` and `program.log`. The trace itself (`trace/`) is unpacked from `data/`. |
 | `bench/baselines/` | The four baselines. See [bench/baselines/README.md](bench/baselines/README.md). |
 | `bench/results/` | Saved answers. `traceassist/run1`–`run3` are TraceAssist's three runs; `llm_only`, `rag`, `tmll` and `codex` each have `run1`. Each run comes with its scores (`run<N>_scores.txt` and `.csv`), and the Codex run also includes the agents' transcripts. |
